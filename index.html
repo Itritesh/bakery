@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharashtra Bakery | Handcrafted Heritage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">MB</div>
+                Maharashtra Bakery
+            </div>
+            <div class="nav-links">
+                <button data-page="home" class="active">Home</button>
+                <button data-page="shop">Shop</button>
+                <button data-page="story">Our Story</button>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn">
+                    🛒
+                    <span class="cart-count">0</span>
+                </button>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="Profile" class="profile-img">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span>Established 1974</span>
+                    <h1>Handcrafted <span>Heritage</span> in every bite.</h1>
+                    <p>Artisanal cookies baked daily in traditional stone ovens using recipes passed down through generations.</p>
+                    <div class="hero-btns">
+                        <button class="btn-primary" onclick="switchPage('shop')">Shop Now</button>
+                        <button class="btn-secondary">Our Story</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&q=80&w=800" alt="Fresh Cookies">
+                </div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Delights</h2>
+                    <p>Our most loved creations, baked fresh every morning with premium ingredients.</p>
+                </div>
+                <div id="featured-grid" class="product-grid">
+                    <!-- Featured products will be rendered here by JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shop Page -->
+    <div id="shop-page" class="page">
+        <div class="container">
+            <div class="shop-header">
+                <h1>Our Bakery Shop</h1>
+                <p>Explore our full range of handcrafted cookies and biscuits.</p>
+            </div>
+            <div class="search-filter">
+                <input type="text" class="search-input" placeholder="Search for your favorite cookies...">
+                <div class="filter-btns">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Cookies</button>
+                    <button class="filter-btn">Biscuits</button>
+                    <button class="filter-btn">Healthy</button>
+                </div>
+            </div>
+            <div id="shop-grid" class="product-grid">
+                <!-- Shop products will be rendered here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout-page" class="page">
+        <div class="container">
+            <div id="checkout-page-content">
+                <div class="checkout-container">
+                    <div class="checkout-form">
+                        <h2>Delivery Details</h2>
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Delivery Address</label>
+                            <input type="text" id="address" placeholder="Enter your full address">
+                        </div>
+                    </div>
+                    <div class="order-summary" id="order-summary-content">
+                        <!-- Order summary will be rendered here by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Screen -->
+            <div id="checkout-success" class="success-screen" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h2 style="font-size: 48px; color: var(--primary); margin-bottom: 16px;">Order Successful!</h2>
+                <p style="color: var(--on-surface-variant); margin-bottom: 32px;">Thank you for your order. Your heritage treats are being prepared.</p>
+                <div style="background: var(--surface); padding: 24px; border-radius: 16px; max-width: 400px; margin: 0 auto 40px;">
+                    <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Order ID</p>
+                    <p id="order-id-display" style="font-weight: 700; color: var(--primary);"></p>
+                </div>
+                <button class="btn-primary" onclick="switchPage('home')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Maharashtra Bakery</h2>
+                    <p>Handcrafted heritage in every bite. Artisanal cookies baked daily in traditional stone ovens since 1974.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn">FB</a>
+                        <a href="#" class="social-btn">IG</a>
+                        <a href="#" class="social-btn">TW</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><button onclick="switchPage('home')">Home</button></li>
+                        <li><button onclick="switchPage('shop')">Shop</button></li>
+                        <li><button>Our Story</button></li>
+                        <li><button>Contact</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><button>Shipping Policy</button></li>
+                        <li><button>Return Policy</button></li>
+                        <li><button>Privacy Policy</button></li>
+                        <li><button>Terms of Service</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📍 123 Bakery Lane, Shivajinagar, Pune</li>
+                        <li>📞 +91 98765 43210</li>
+                        <li>✉️ hello@maharashtrabakery.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Maharashtra Bakery. All rights reserved.</p>
+                <div style="display: flex; gap: 16px; opacity: 0.5;">
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>UPI</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
